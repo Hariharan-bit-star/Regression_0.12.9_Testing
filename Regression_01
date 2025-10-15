@@ -1,0 +1,35 @@
+// FlyingPawn.h
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/Pawn.h"
+#include "FlyingPawn.generated.h"
+
+UCLASS()
+class YOURPROJECT_API AFlyingPawn : public APawn
+{
+    GENERATED_BODY()
+
+public:
+    AFlyingPawn();
+
+protected:
+    virtual void BeginPlay() override;
+    virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
+
+public:
+    virtual void Tick(float DeltaTime) override;
+
+private:
+    // Components
+    UPROPERTY(VisibleAnywhere)
+    UStaticMeshComponent* MeshComponent;
+
+    UPROPERTY(VisibleAnywhere)
+    class UFloatingPawnMovement* MovementComponent;
+
+    // Input functions
+    void MoveForward(float Value);
+    void MoveRight(float Value);
+    void MoveUp(float Value);
+};
